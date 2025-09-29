@@ -1,0 +1,79 @@
+/* css/admin.css */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: system-ui, Roboto, Arial;
+  min-height: 100vh;
+  position: relative;
+  color: #1b1b1b;
+
+  /* fundo com imagem */
+  background: url("../img/fundo.barretos.jpeg") no-repeat center center fixed;
+  background-size: cover;
+  background-color: #f6f6f6; /* fallback */
+}
+
+/* overlay para opacidade */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.55); /* controla intensidade da opacidade */
+  z-index: 0;
+  pointer-events: none;
+}
+
+.admin-header {
+  background: #b51e1e;
+  color: #fff;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+.admin-header .logo-left { width: 64px; }
+.admin-header h1 { flex: 1; margin: 0; font-size: 32px; }
+.btn-logout {
+  background: #fff;
+  border-radius: 10px;
+  padding: 8px 14px;
+  border: none;
+}
+.admin-main { padding: 40px; position: relative; z-index: 1; }
+.card {
+  max-width: 760px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+.card h2 { color: #b51e1e; }
+.form-group input {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+.actions { display: flex; gap: 12px; margin-top: 12px; }
+.btn-primary {
+  background: #ff4a0a;
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+.btn-danger {
+  background: #b00020;
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+.admin-msg { margin-top: 14px; }

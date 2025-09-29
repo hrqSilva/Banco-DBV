@@ -1,0 +1,146 @@
+/* ================================
+   Painel da Criança — Banco DBV
+   ================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, Roboto, Arial, sans-serif;
+  color: #111;
+  min-height: 100vh;
+  position: relative;
+  background: url("../img/fundo.barretos.jpeg") no-repeat center center fixed;
+  background-size: cover;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.5); /* opacidade média */
+  z-index: 0;
+}
+
+/* ===== Cabeçalho ===== */
+.child-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  position: relative;
+  z-index: 1;
+}
+
+.child-header .logo-left {
+  width: 60px;
+}
+
+.child-header h1 {
+  font-size: 2rem;
+  color: #c92b1b;
+  font-weight: 700;
+}
+
+.btn-logout {
+  background: #c92b1b;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.btn-logout:hover {
+  background: #a21d12;
+}
+
+/* ===== Conteúdo principal ===== */
+.child-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.card {
+  width: 100%;
+  max-width: 500px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  text-align: center;
+}
+
+.card h2 {
+  font-size: 1.8rem;
+  color: #ff6a00;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+#child-saldo,
+#child-meta {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #c92b1b;
+  margin-bottom: 30px;
+}
+
+/* ===== Animação de moedas ===== */
+.coin {
+  position: fixed;
+  top: -50px;
+  font-size: 2rem;
+  animation: fall 3s linear forwards;
+  z-index: 999;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-50px) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 600px) {
+  .child-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .child-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .card h2 {
+    font-size: 1.5rem;
+  }
+
+  #child-saldo,
+  #child-meta {
+    font-size: 1.6rem;
+  }
+}

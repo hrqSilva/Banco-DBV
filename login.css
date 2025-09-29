@@ -1,0 +1,55 @@
+/* css/login.css */
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  min-height: 100vh;
+  position: relative;
+
+  /* <<--- ajuste importante: caminho relativo correto (CSS está em css/) */
+  background: url("../img/fundo.barretos.jpeg") no-repeat center center fixed;
+  background-size: cover;
+
+  /* cor de fallback caso a imagem não carregue */
+  background-color: #f6f6f6;
+}
+
+/* overlay para controlar a opacidade da imagem de fundo */
+body::after {
+  content: "";
+  position: fixed;      /* cobre a viewport inteira mesmo ao rolar */
+  inset: 0;             /* top:0; right:0; bottom:0; left:0; */
+  background: rgba(255,255,255,0.55); /* ajuste 0.55 para "opacidade média" */
+  z-index: 0;
+  pointer-events: none; /* deixa cliques passarem para o conteúdo */
+}
+
+/* cartão de login */
+.login-container {
+  max-width: 420px;
+  margin: 4rem auto;
+  background: #fff;
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  text-align: center;
+  position: relative;
+  z-index: 1; /* fica acima do overlay */
+}
+
+/* resto do estilo (mantive seu visual) */
+.logo { width: 120px; margin: 0 auto 12px; display: block; }
+h1 { color: #a81f1f; margin: 4px 0 8px; }
+.welcome { color: #ff8f00; margin-bottom: 20px; }
+.login-form label { display: block; text-align: left; margin-bottom: 12px; font-weight: 600; }
+.login-form input { width: 100%; padding: 14px; border-radius: 8px; border: 1px solid #e6e6e6; }
+.btn { background: #a81f1f; color: #fff; border: none; padding: 12px 20px; border-radius: 12px; width: 100%; font-size: 18px; margin-top: 18px; }
+.error { color: #b00020; margin-top: 16px; font-weight: 700; }
+
+@media (max-width: 480px) {
+  .login-container { margin: 2rem 1rem; padding: 26px; }
+  .btn { font-size: 16px; }
+}
